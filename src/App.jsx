@@ -2,6 +2,7 @@
 import { useAuth } from "./AuthContext.jsx";
 import Home from "./eShop/Home.jsx";
 import Login from "./Login.jsx";
+import Register from "./Register.jsx";
 import "./App.css";
 
 function App() {
@@ -19,7 +20,10 @@ function App() {
               <button type="button" onClick={logout}>DÃ©connexion</button>
             </>
           ) : (
-            <Link to="/login">Connexion</Link>
+            <>
+              <Link to="/login">Connexion</Link>
+              <Link to="/register">CrÃ©er un compte</Link>
+            </>
           )}
         </nav>
       </header>
@@ -27,6 +31,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
         </Routes>
       </main>
     </BrowserRouter>
