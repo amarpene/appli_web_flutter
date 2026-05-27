@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { useAuth } from "./AuthContext.jsx";
 import Home from "./eShop/Home.jsx";
 import Products from "./eShop/Products.jsx";
+import ProductDetail from "./ProductDetail.jsx";
 import Login from "./Login.jsx";
 import Register from "./Register.jsx";
 import "./App.css";
@@ -66,6 +67,10 @@ function App() {
           <Route
             path="/products"
             element={<Products addToCart={addToCart} cartItems={cartItems} />}
+          />
+          <Route
+            path="/products/:id"
+            element={<ProductDetail addToCart={addToCart} />}
           />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
